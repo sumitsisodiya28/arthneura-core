@@ -10,7 +10,7 @@ RUN rustup component add rust-src --toolchain $RUSTUP_TOOLCHAIN
 
 ENV CARGO_NET_GIT_FETCH_WITH_CLI=true
 RUN cargo fetch
-RUN cargo build --locked --release -p solochain-template-node
+RUN cargo build --locked --release
 
 FROM parity/base-bin:latest
 
