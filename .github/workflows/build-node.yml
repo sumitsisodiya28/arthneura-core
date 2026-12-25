@@ -35,3 +35,14 @@ jobs:
             ghcr.io/${{ github.repository }}/node:latest
             ghcr.io/${{ github.repository }}/node:${{ github.sha }}
           platforms: linux/amd64
+
+      - name: Build WASM only
+        run: |
+          docker run --rm -v ${{ github.workspace }}:/polkadot -w /polkadot paritytech/ci-unified:latest \
+            bash -c "rustup target add wasm32-unknown-unknown && cargo build --release -p solochain-template-runtime"
+
+      - name: Upload WASM
+        uses: actions/upload-artifact@v4
+        with:
+          name: runtime-wasm
+          path: target/release/wbuild/solochain-template-runtime/*.compact.compressed.wasm

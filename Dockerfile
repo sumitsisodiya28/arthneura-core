@@ -9,7 +9,7 @@ RUN rustup component add rust-src --toolchain $RUSTUP_TOOLCHAIN
 RUN rustup target add wasm32-unknown-unknown --toolchain $RUSTUP_TOOLCHAIN
 RUN rustup component add rust-src --toolchain $RUSTUP_TOOLCHAIN
 RUN cargo fetch
-RUN cargo build --locked --release
+RUN SKIP_WASM_BUILD=1 cargo build --locked --release
 
 FROM docker.io/parity/base-bin:latest
 
